@@ -1,4 +1,3 @@
-
 package com.example.ternakku.data.repository
 
 import android.content.Context
@@ -9,12 +8,10 @@ import com.example.ternakku.data.remote.RegisterRequest
 import com.google.gson.JsonParser
 
 class AuthRepository(
-    private val apiService: ApiService,
-    context: Context
+    private val apiService: ApiService, context: Context
 ) {
     private val preferences = context.getSharedPreferences(
-        "ternakku_session",
-        Context.MODE_PRIVATE
+        "ternakku_session", Context.MODE_PRIVATE
     )
 
     suspend fun register(request: RegisterRequest): Result<String> {
@@ -38,15 +35,13 @@ class AuthRepository(
             val response = apiService.login(request)
 
             if (response.isSuccessful) {
-                val result = response.body()
-                    ?: return Result.failure(Exception("Respons login kosong"))
+                val result =
+                    response.body() ?: return Result.failure(Exception("Respons login kosong"))
 
                 // Simpan JWT untuk digunakan pada fitur CRUD Hewan
-                preferences.edit()
-                    .putString("token", result.token)
+                preferences.edit().putString("token", result.token)
                     .putString("user_id", result.user.id)
-                    .putString("username", result.user.username)
-                    .apply()
+                    .putString("username", result.user.username).apply()
 
                 Result.success(result)
             } else {

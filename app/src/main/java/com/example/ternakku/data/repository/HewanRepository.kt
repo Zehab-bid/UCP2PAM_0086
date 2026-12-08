@@ -1,4 +1,3 @@
-
 package com.example.ternakku.data.repository
 
 import com.example.ternakku.data.remote.ApiService
@@ -8,8 +7,7 @@ import com.example.ternakku.data.remote.HewanResponse
 import com.google.gson.JsonParser
 
 class HewanRepository(
-    private val apiService: ApiService,
-    private val authRepository: AuthRepository
+    private val apiService: ApiService, private val authRepository: AuthRepository
 ) {
 
     private fun authorizationToken(): String {
@@ -24,8 +22,7 @@ class HewanRepository(
             val response = apiService.getAllHewan(authorizationToken())
 
             if (response.isSuccessful) {
-                val data = response.body()?.data
-                    ?: emptyList()
+                val data = response.body()?.data ?: emptyList()
 
                 Result.success(data)
             } else {
@@ -39,8 +36,7 @@ class HewanRepository(
     suspend fun createHewan(request: HewanRequest): Result<String> {
         return try {
             val response = apiService.createHewan(
-                authorizationToken(),
-                request
+                authorizationToken(), request
             )
 
             if (response.isSuccessful) {
@@ -54,14 +50,11 @@ class HewanRepository(
     }
 
     suspend fun updateHewan(
-        id: Int,
-        request: HewanRequest
+        id: Int, request: HewanRequest
     ): Result<String> {
         return try {
             val response = apiService.updateHewan(
-                authorizationToken(),
-                id,
-                request
+                authorizationToken(), id, request
             )
 
             if (response.isSuccessful) {
@@ -77,8 +70,7 @@ class HewanRepository(
     suspend fun deleteHewan(id: Int): Result<String> {
         return try {
             val response = apiService.deleteHewan(
-                authorizationToken(),
-                id
+                authorizationToken(), id
             )
 
             if (response.isSuccessful) {
