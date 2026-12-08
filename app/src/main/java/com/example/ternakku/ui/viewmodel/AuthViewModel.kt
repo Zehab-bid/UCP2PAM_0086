@@ -70,4 +70,9 @@ class AuthViewModel(
     fun clearMessage() {
         _uiState.value = _uiState.value.copy(message = "")
     }
+
+    fun logout() {
+        repository.logout()
+        _uiState.value = AuthUiState()
+    }
 }
