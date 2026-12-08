@@ -12,7 +12,7 @@ object ApiClient {
         "http://10.0.2.2:3000/api/v1/"
 
     private val logging = HttpLoggingInterceptor().apply {
-        level = HttpLoggingInterceptor.Level.BODY
+        level = HttpLoggingInterceptor.Level.NONE
     }
 
     private val client = OkHttpClient.Builder()
